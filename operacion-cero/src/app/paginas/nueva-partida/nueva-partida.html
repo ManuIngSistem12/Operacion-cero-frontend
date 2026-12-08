@@ -1,0 +1,68 @@
+<main class="pantalla-centrada">
+  <form class="panel caja" (ngSubmit)="crear()">
+    <div class="cabecera">
+      <h1>Nueva partida</h1>
+      <a class="btn btn-chico" routerLink="/">Volver</a>
+    </div>
+
+    <h2>1. Elige tu enfermedad</h2>
+    <div class="agentes">
+      @for (a of agentes(); track a.agenteId) {
+        <button
+          type="button"
+          class="agente"
+          [class.activo]="tipoAgente() === a.tipo"
+          (click)="tipoAgente.set(a.tipo)"
+        >
+          <span class="icono">{{ descripcion[a.tipo].icono }}</span>
+          <span class="nombre">{{ descripcion[a.tipo].nombre }}</span>
+        </button>
+      }
+    </div>
+
+    @if (agenteElegido(); as a) {
+      <div class="detalle">
+        <p>{{ descripcion[a.tipo].texto }}</p>
+        <div class="barras">
+          <div><span>Infectividad</span><meter min="0" max="100" [value]="a.infectividadBase"></meter></div>
+          <div><span>Letalidad</span><meter min="0" max="100" [value]="a.letalidadBase"></meter></div>
+          <div><span>Resistencia</span><meter min="0" max="100" [value]="a.resistenciaBase"></meter></div>
+          <div><span>Velocidad de mutación</span><meter min="0" max="100" [value]="a.velocidadMutacion"></meter></div>
+        </div>
+        <p class="meta">
+          <strong>Clima favorable:</strong> {{ a.climaFavorable }} · <strong>El país investiga:</strong> {{ a.tratamiento }}
+        </p>
+      </div>
+    }
+
+    <h2>2. Ponle nombre</h2>
+    <div class="fila">
+      <div>
+        <label for="enf">Nombre de la enfermedad</label>
+        <input id="enf" name="enf" [(ngModel)]="nombreEnfermedad" maxlength="100" />
+      </div>
+      <div>
+        <label for="jug">Tu nombre</label>
+        <input id="jug" name="jug" [(ngModel)]="nombreJugador" maxlength="80" placeholder="Ej: Isa" />
+      </div>
+    </div>
+
+    <h2>3. Paciente cero</h2>
+    <label for="ciudad">Ciudad donde aparece el primer caso</label>
+    <select id="ciudad" name="ciudad" [(ngModel)]="ciudadInicialId">
+      @for (c of ciudades(); track c.ciudadId) {
+        <option [ngValue]="c.ciudadId">{{ c.ciudadNombre }} · {{ c.poblacion | number }} hab. · {{ c.clima }}</option>
+      }
+    </select>
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+
+    <div class="acciones">
+      <button class="btn btn-primario btn-grande" type="submit" [disabled]="creando()">
+        {{ creando() ? 'Liberando…' : 'Liberar la enfermedad' }}
+      </button>
+    </div>
+  </form>
+</main>
