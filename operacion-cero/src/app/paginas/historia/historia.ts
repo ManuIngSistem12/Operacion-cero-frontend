@@ -29,7 +29,7 @@ import { RouterLink } from '@angular/router';
           <li>Cada turno es un <strong>día</strong>: la enfermedad se propaga dentro de cada ciudad y entre ciudades.</li>
           <li>Las <strong>muertes dan puntos</strong>; gástalos en mutaciones de infección, resistencia o letalidad.</li>
           <li>El país reacciona solo: sube la alerta, <strong>restringe rutas</strong> e invierte en la cura.</li>
-          <li><strong>Ganas</strong> si no queda nadie sano o muere el 80% de Francia. <strong>Pierdes</strong> si la cura llega al 100%.</li>
+          <li><strong>Ganas</strong> cuando muere el 80% de toda la población de Francia. <strong>Pierdes</strong> si la cura llega al 100%: ahí la gente empieza a curarse.</li>
         </ul>
         <div class="acciones">
           <a class="btn" routerLink="/">Volver</a>
