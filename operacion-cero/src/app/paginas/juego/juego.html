@@ -1,0 +1,111 @@
+<div class="juego">
+  <!-- Barra superior -->
+  <header class="barra">
+    <div class="titulo">
+      @if (partida(); as p) {
+        <span class="icono">{{ iconoAgente[p.tipo] }}</span>
+        <div>
+          <h1>{{ p.nombre }}</h1>
+          <small>{{ p.tipo }} · {{ p.jugadorNombre }}</small>
+        </div>
+      }
+    </div>
+
+    @if (partida(); as p) {
+      <div class="dia">
+        <span>Día</span><strong>{{ p.dia }}</strong>
+      </div>
+      <div class="alerta alerta-{{ niveles[p.nivelAlerta] }}" title="Nivel de alerta del país">
+        {{ niveles[p.nivelAlerta] }}
+      </div>
+    }
+
+    <div class="controles">
+      <button
+        class="btn"
+        [class.activo]="verContagios()"
+        (click)="alternarContagios()"
+        title="Muestra en el mapa por dónde viajó la enfermedad"
+      >
+        🧭 Contagios
+      </button>
+      <button class="btn" (click)="pausar()" title="Pausa">⏸ Pausa</button>
+      <button
+        class="btn"
+        [class.activo]="automatico()"
+        (click)="alternarAutomatico()"
+        [disabled]="terminada"
+        title="Avanza un día cada pocos segundos"
+      >
+        {{ automatico() ? '⏹ Detener' : '⏩ Auto' }}
+      </button>
+      <button
+        class="btn btn-primario"
+        (click)="avanzarDia()"
+        [disabled]="avanzando() || automatico() || terminada"
+      >
+        {{ avanzando() ? 'Avanzando…' : 'Avanzar día ▶' }}
+      </button>
+    </div>
+  </header>
+
+  @if (error()) {
+    <div class="aviso-error">
+      {{ error() }} <button class="btn btn-chico" (click)="cargarTodo()">Reintentar</button>
+      <a class="btn btn-chico" routerLink="/">Menú</a>
+    </div>
+  }
+
+  <app-indicadores [partida]="partida()" />
+
+  @if (resumenDia(); as d) {
+    <div class="resumen-dia">
+      <strong>Día {{ d.dia }}:</strong>
+      <span class="r">+{{ d.nuevosInfectados | number }} infectados</span>
+      <span class="m">+{{ d.nuevasMuertes | number }} muertos</span>
+      <span class="p">+{{ d.puntosGanados }} puntos</span>
+      @if (d.ciudadesNuevas.length) {
+        <span class="c">🦠 Llegó a {{ d.ciudadesNuevas.join(', ') }}</span>
+      }
+    </div>
+  }
+
+  <!-- Cuerpo: mapa a la izquierda, paneles a la derecha -->
+  <div class="cuerpo">
+    <div class="zona-mapa panel">
+      <app-mapa [ciudades]="ciudades()" [rutas]="rutas()" [contagios]="contagios()" />
+    </div>
+    <aside class="lateral">
+      <app-panel-mutaciones
+        [mutaciones]="mutaciones()"
+        [puntos]="partida()?.puntos ?? 0"
+        [bloqueado]="terminada"
+        (comprar)="comprar($event)"
+      />
+      <app-noticias [eventos]="eventos()" [diaActual]="partida()?.dia ?? 0" />
+    </aside>
+  </div>
+
+  @if (mensaje()) {
+    <div class="toast">{{ mensaje() }}</div>
+  }
+
+  @if (pausado()) {
+    <div class="fondo-modal">
+      <div class="panel modal-pausa">
+        <h2>Pausa</h2>
+        <p>La enfermedad espera tus órdenes.</p>
+        <div class="opciones">
+          <button class="btn btn-primario" (click)="pausado.set(false)">Continuar</button>
+          <a class="btn" routerLink="/historia">La historia</a>
+          <a class="btn" routerLink="/historial">Historial de partidas</a>
+          <a class="btn" routerLink="/">Menú principal</a>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (mostrarFin() && partida(); as p) {
+    <app-modal-fin [partida]="p" (cerrar)="mostrarFin.set(false)" />
+  }
+</div>

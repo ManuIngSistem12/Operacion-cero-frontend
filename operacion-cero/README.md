@@ -1,59 +1,46 @@
-# OperacionCero
+# Operación Cero — Frontend (Angular)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.4.
+Interfaz del juego: menú principal, historia, nueva partida, historial de partidas y pantalla de juego
+(mapa Leaflet, indicadores, panel de mutaciones, noticias, pausa y fin de partida).
 
-## Development server
+## Cómo correrlo
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+1. Levantar el backend (repo `Operacion-cero-backend`, ver `docs/API.md`). Debe responder en
+   `http://localhost:8080/api/agentes`.
+2. En esta carpeta:
 
 ```bash
-ng generate component component-name
+npm install
+npm start        # http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Estructura
 
-```bash
-ng generate --help
+```
+src/app/
+  config.ts                 URL del backend y velocidad del botón "Auto"
+  modelos/api.ts            Tipos del JSON que devuelve el backend
+  servicios/                PartidaService: todas las llamadas HTTP
+  paginas/                  inicio, historia, nueva-partida, historial, juego
+  componentes/              mapa, indicadores, panel-mutaciones, noticias, modal-fin
 ```
 
-## Building
+## Qué endpoint usa cada parte
 
-To build the project run:
+| Parte | Endpoint |
+|---|---|
+| Nueva partida | `GET /agentes`, `GET /ciudades`, `POST /partidas` |
+| Historial y ranking | `GET /partidas` (con `resultado` y `muertos`) |
+| Indicadores | `GET /partidas/{id}` |
+| Mapa | `GET /partidas/{id}/mapa`, `GET /partidas/{id}/rutas` (abierta / restringida / casi cerrada y flujo) |
+| Botón Contagios | `GET /partidas/{id}/contagios` (cadena de contagio, Neo4j) |
+| Mutaciones | `GET /partidas/{id}/mutaciones`, `POST /partidas/{id}/mutaciones/{mutacionId}` |
+| Noticias | `GET /partidas/{id}/eventos` |
+| Avanzar día / Auto | `POST /partidas/{id}/dia` (su respuesta se muestra como resumen del día) |
+| Fin de partida | `GET /partidas/{id}/evolucion` (mutaciones en orden, Neo4j) y `GET /partidas/{id}/historial` (gráfica) |
 
-```bash
-ng build
-```
+## Interfaz viva
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Después de cada día o compra, la pantalla de juego vuelve a pedir partida, mapa, rutas, mutaciones y
+eventos, y Angular repinta todo con *signals*, sin recargar. El botón **Auto** avanza un día cada 2 s y
+**Pausa** lo detiene.
