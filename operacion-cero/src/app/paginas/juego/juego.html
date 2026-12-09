@@ -3,7 +3,7 @@
   <header class="barra">
     <div class="titulo">
       @if (partida(); as p) {
-        <span class="icono">{{ iconoAgente[p.tipo] }}</span>
+        <img class="logo" src="virus.svg" alt="" />
         <div>
           <h1>{{ p.nombre }}</h1>
           <small>{{ p.tipo }} · {{ p.jugadorNombre }}</small>
@@ -27,9 +27,9 @@
         (click)="alternarContagios()"
         title="Muestra en el mapa por dónde viajó la enfermedad"
       >
-        🧭 Contagios
+        Contagios
       </button>
-      <button class="btn" (click)="pausar()" title="Pausa">⏸ Pausa</button>
+      <button class="btn" (click)="pausar()" title="Pausa">Pausa</button>
       <button
         class="btn"
         [class.activo]="automatico()"
@@ -37,14 +37,14 @@
         [disabled]="terminada"
         title="Avanza un día cada pocos segundos"
       >
-        {{ automatico() ? '⏹ Detener' : '⏩ Auto' }}
+        {{ automatico() ? 'Detener' : 'Auto' }}
       </button>
       <button
         class="btn btn-primario"
         (click)="avanzarDia()"
         [disabled]="avanzando() || automatico() || terminada"
       >
-        {{ avanzando() ? 'Avanzando…' : 'Avanzar día ▶' }}
+        {{ avanzando() ? 'Avanzando…' : 'Avanzar día' }}
       </button>
     </div>
   </header>
@@ -52,7 +52,7 @@
   @if (error()) {
     <div class="aviso-error">
       {{ error() }} <button class="btn btn-chico" (click)="cargarTodo()">Reintentar</button>
-      <a class="btn btn-chico" routerLink="/">Menú</a>
+      <a class="btn btn-chico btn-volver" routerLink="/">← Menú</a>
     </div>
   }
 
@@ -65,7 +65,7 @@
       <span class="m">+{{ d.nuevasMuertes | number }} muertos</span>
       <span class="p">+{{ d.puntosGanados }} puntos</span>
       @if (d.ciudadesNuevas.length) {
-        <span class="c">🦠 Llegó a {{ d.ciudadesNuevas.join(', ') }}</span>
+        <span class="c">Llegó a {{ d.ciudadesNuevas.join(', ') }}</span>
       }
     </div>
   }
@@ -93,13 +93,14 @@
   @if (pausado()) {
     <div class="fondo-modal">
       <div class="panel modal-pausa">
+        <img class="virus" src="virus.svg" alt="" />
         <h2>Pausa</h2>
         <p>La enfermedad espera tus órdenes.</p>
         <div class="opciones">
           <button class="btn btn-primario" (click)="pausado.set(false)">Continuar</button>
           <a class="btn" routerLink="/historia">La historia</a>
           <a class="btn" routerLink="/historial">Historial de partidas</a>
-          <a class="btn" routerLink="/">Menú principal</a>
+          <a class="btn btn-volver" routerLink="/">← Menú principal</a>
         </div>
       </div>
     </div>
