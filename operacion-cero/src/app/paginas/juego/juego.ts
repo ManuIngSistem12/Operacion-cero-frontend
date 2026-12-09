@@ -1,4 +1,4 @@
-import { Component, OnDestroy, effect, input, inject, signal } from '@angular/core';
+import { Component, OnDestroy, computed, effect, input, inject, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
@@ -39,6 +39,10 @@ export class Juego implements OnDestroy {
   /** Lo que pasó en el último día avanzado (sale de la respuesta de POST /dia). */
   resumenDia = signal<ResultadoDia | null>(null);
   verContagios = signal(false);
+  /** Panel lateral (mutaciones y noticias): empieza cerrado para que el mapa se vea más grande. */
+  panelAbierto = signal(false);
+  /** Mutaciones que se pueden comprar ya; se muestran en el botón aunque el panel esté cerrado. */
+  comprables = computed(() => this.mutaciones().filter((m) => m.comprable && !m.adquirida).length);
 
   avanzando = signal(false);
   automatico = signal(false);
@@ -114,6 +118,10 @@ export class Juego implements OnDestroy {
       },
       error: (e) => this.avisar(e?.error?.mensaje ?? 'No se pudo comprar la mutación.'),
     });
+  }
+
+  alternarPanel() {
+    this.panelAbierto.update((abierto) => !abierto);
   }
 
   /** Muestra u oculta en el mapa la cadena de contagio (Neo4j). */
