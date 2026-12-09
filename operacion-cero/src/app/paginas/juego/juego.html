@@ -23,6 +23,19 @@
     <div class="controles">
       <button
         class="btn"
+        [class.activo]="panelAbierto()"
+        (click)="alternarPanel()"
+        [attr.aria-expanded]="panelAbierto()"
+        aria-controls="panel-lateral"
+        title="Muestra u oculta el panel de mutaciones y noticias"
+      >
+        Mutaciones y noticias
+        @if (comprables() > 0 && !terminada) {
+          <span class="contador" [attr.aria-label]="comprables() + ' mutaciones que puedes comprar'">{{ comprables() }}</span>
+        }
+      </button>
+      <button
+        class="btn"
         [class.activo]="verContagios()"
         (click)="alternarContagios()"
         title="Muestra en el mapa por dónde viajó la enfermedad"
@@ -70,12 +83,13 @@
     </div>
   }
 
-  <!-- Cuerpo: mapa a la izquierda, paneles a la derecha -->
-  <div class="cuerpo">
+  <!-- Cuerpo: mapa a todo el ancho; el panel lateral se despliega con el botón "Mutaciones y noticias" -->
+  <div class="cuerpo" [class.con-panel]="panelAbierto()">
     <div class="zona-mapa panel">
       <app-mapa [ciudades]="ciudades()" [rutas]="rutas()" [contagios]="contagios()" />
     </div>
-    <aside class="lateral">
+    <!-- [hidden] en vez de @if: el panel conserva su estado (pestaña elegida, scroll) al cerrarse -->
+    <aside id="panel-lateral" class="lateral" [hidden]="!panelAbierto()">
       <app-panel-mutaciones
         [mutaciones]="mutaciones()"
         [puntos]="partida()?.puntos ?? 0"

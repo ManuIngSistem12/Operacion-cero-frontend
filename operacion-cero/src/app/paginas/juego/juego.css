@@ -29,10 +29,18 @@
 
 .controles { display: flex; gap: 8px; }
 .controles .activo { border-color: var(--amarillo); color: var(--amarillo); }
+/* Cuántas mutaciones se pueden comprar: avisa aunque el panel esté cerrado */
+.contador {
+  min-width: 20px; padding: 1px 6px; border-radius: 4px;
+  background: var(--rojo); color: #fff; font-size: .75rem; font-weight: 600; text-align: center;
+}
 
-.cuerpo { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 380px; gap: 10px; }
+/* Por defecto el mapa ocupa todo el ancho; con el panel abierto se reparte con la columna lateral */
+.cuerpo { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr; gap: 10px; }
+.cuerpo.con-panel { grid-template-columns: 1fr 380px; }
 .zona-mapa { min-height: 0; overflow: hidden; padding: 0; }
 .lateral { display: grid; grid-template-rows: 1.25fr 1fr; gap: 10px; min-height: 0; }
+.lateral[hidden] { display: none; }  /* sin esto, display: grid le gana al atributo hidden */
 
 .aviso-error { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 4px; background: var(--tarjeta); border: 1px solid var(--rojo-osc); color: #fecaca; }
 
@@ -53,7 +61,7 @@
 @media (max-width: 960px) {
   .juego { height: auto; }
   .barra { flex-wrap: wrap; }
-  .cuerpo { grid-template-columns: 1fr; }
+  .cuerpo, .cuerpo.con-panel { grid-template-columns: 1fr; }
   .zona-mapa { height: 60vh; }
   .lateral { grid-template-rows: auto auto; }
   .lateral > * { max-height: 420px; }
