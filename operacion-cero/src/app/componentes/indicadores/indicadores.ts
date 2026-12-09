@@ -2,7 +2,7 @@ import { Component, computed, input } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { Partida } from '../../modelos/api';
 
-/** Indicadores generales del país: población, sanos, infectados, muertos, cura y puntos. */
+// Indicadores generales del país: población, sanos, infectados, muertos, cura y puntos.
 @Component({
   selector: 'app-indicadores',
   imports: [DecimalPipe],

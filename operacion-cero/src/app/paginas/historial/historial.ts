@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { PartidaService } from '../../servicios/partida.service';
 import { PartidaResumen } from '../../modelos/api';
 
-/** Historial de partidas recientes (GET /api/partidas). */
+// Historial de partidas recientes (GET /api/partidas).
 @Component({
   selector: 'app-historial',
   imports: [RouterLink, DecimalPipe],

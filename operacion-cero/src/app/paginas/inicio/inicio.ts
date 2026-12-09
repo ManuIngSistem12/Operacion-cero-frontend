@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-/** Menú principal. */
+// Menú principal.
 @Component({
   selector: 'app-inicio',
   imports: [RouterLink],

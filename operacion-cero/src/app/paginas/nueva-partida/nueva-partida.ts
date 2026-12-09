@@ -5,14 +5,13 @@ import { Router, RouterLink } from '@angular/router';
 import { PartidaService } from '../../servicios/partida.service';
 import { Agente, Ciudad, TipoAgente } from '../../modelos/api';
 
-const DESCRIPCION: Record<TipoAgente, { nombre: string; icono: string; texto: string }> = {
-  virus: { nombre: 'Virus', icono: '🦠', texto: 'Muta y se propaga muy rápido, sobre todo en frío y ciudades densas. Débil ante la vacuna si no gana resistencias.' },
-  bacteria: { nombre: 'Bacteria', icono: '🧫', texto: 'Le favorecen el agua contaminada y el calor. Sus resistencias a antibióticos retrasan mucho la cura.' },
-  hongo: { nombre: 'Hongo', icono: '🍄', texto: 'Lento para arrancar, pero muy difícil de detener en ciudades cálidas y húmedas.' },
-  parasito: { nombre: 'Parásito', icono: '🦟', texto: 'Depende de vectores: fuerte en tierras bajas y cálidas, débil en la montaña salvo que mute.' },
+const DESCRIPCION: Record<TipoAgente, { nombre: string; texto: string }> = {
+  virus: { nombre: 'Virus', texto: 'Muta y se propaga muy rápido, sobre todo en frío y ciudades densas. Débil ante la vacuna si no gana resistencias.' },
+  bacteria: { nombre: 'Bacteria', texto: 'Le favorecen el agua contaminada y el calor. Sus resistencias a antibióticos retrasan mucho la cura.' },
+  hongo: { nombre: 'Hongo', texto: 'Lento para arrancar, pero muy difícil de detener en ciudades cálidas y húmedas.' },
+  parasito: { nombre: 'Parásito', texto: 'Depende de vectores: fuerte en tierras bajas y cálidas, débil en la montaña salvo que mute.' },
 };
 
-/** Nueva partida: tipo de enfermedad, nombres y ciudad del paciente cero. */
 @Component({
   selector: 'app-nueva-partida',
   imports: [FormsModule, RouterLink, DecimalPipe],

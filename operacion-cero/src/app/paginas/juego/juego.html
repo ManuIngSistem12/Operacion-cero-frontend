@@ -1,9 +1,8 @@
 <div class="juego">
-  <!-- Barra superior -->
   <header class="barra">
     <div class="titulo">
       @if (partida(); as p) {
-        <span class="icono">{{ iconoAgente[p.tipo] }}</span>
+        <span class="marca marca-{{ p.tipo }}"></span>
         <div>
           <h1>{{ p.nombre }}</h1>
           <small>{{ p.tipo }} · {{ p.jugadorNombre }}</small>
@@ -27,9 +26,16 @@
         (click)="alternarContagios()"
         title="Muestra en el mapa por dónde viajó la enfermedad"
       >
-        🧭 Contagios
+        Contagios
       </button>
-      <button class="btn" (click)="pausar()" title="Pausa">⏸ Pausa</button>
+      <button
+        class="btn"
+        (click)="sonido.alternarSilencio()"
+        [title]="sonido.silencio() ? 'Activar sonido' : 'Silenciar'"
+      >
+        {{ sonido.silencio() ? 'Sonido: no' : 'Sonido: sí' }}
+      </button>
+      <button class="btn" (click)="pausar()">Pausa</button>
       <button
         class="btn"
         [class.activo]="automatico()"
@@ -37,14 +43,14 @@
         [disabled]="terminada"
         title="Avanza un día cada pocos segundos"
       >
-        {{ automatico() ? '⏹ Detener' : '⏩ Auto' }}
+        {{ automatico() ? 'Detener' : 'Auto' }}
       </button>
       <button
         class="btn btn-primario"
         (click)="avanzarDia()"
         [disabled]="avanzando() || automatico() || terminada"
       >
-        {{ avanzando() ? 'Avanzando…' : 'Avanzar día ▶' }}
+        {{ avanzando() ? 'Avanzando…' : 'Avanzar día' }}
       </button>
     </div>
   </header>
@@ -65,12 +71,11 @@
       <span class="m">+{{ d.nuevasMuertes | number }} muertos</span>
       <span class="p">+{{ d.puntosGanados }} puntos</span>
       @if (d.ciudadesNuevas.length) {
-        <span class="c">🦠 Llegó a {{ d.ciudadesNuevas.join(', ') }}</span>
+        <span class="c">Llegó a {{ d.ciudadesNuevas.join(', ') }}</span>
       }
     </div>
   }
 
-  <!-- Cuerpo: mapa a la izquierda, paneles a la derecha -->
   <div class="cuerpo">
     <div class="zona-mapa panel">
       <app-mapa [ciudades]="ciudades()" [rutas]="rutas()" [contagios]="contagios()" />

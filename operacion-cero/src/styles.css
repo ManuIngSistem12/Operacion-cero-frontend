@@ -1,4 +1,4 @@
-/* ====== Tema global de Operación Cero ====== */
+/* Tema global */
 :root {
   --fondo: #0b0f14;
   --panel: #121922;
@@ -13,7 +13,7 @@
   --amarillo: #facc15;
   --morado: #a78bfa;
   --naranja: #fb923c;
-  --radio: 12px;
+  --radio: 4px;
   color-scheme: dark;
 }
 
@@ -87,7 +87,7 @@ label { display: block; font-size: 0.85rem; color: var(--texto-2); margin-bottom
 .etiqueta {
   display: inline-block;
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: 3px;
   font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -123,7 +123,7 @@ label { display: block; font-size: 0.85rem; color: var(--texto-2); margin-bottom
 .popup-ciudad td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
 .popup-ciudad small { color: var(--texto-2); }
 .leyenda-mapa {
-  background: rgba(18, 25, 34, 0.92); border: 1px solid var(--borde); border-radius: 8px;
+  background: rgba(18, 25, 34, 0.92); border: 1px solid var(--borde); border-radius: 4px;
   padding: 8px 10px; font-size: 11px; color: var(--texto-2); line-height: 1.7;
 }
 .leyenda-mapa i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }

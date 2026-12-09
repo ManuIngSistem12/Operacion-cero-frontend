@@ -15,7 +15,7 @@ const NOMBRE_RUTA: Record<TipoRuta, string> = {
   MARITIMO: 'Marítimo',
 };
 
-/** Cómo se ve una ruta según cuánto la restringió el país. */
+// Cómo se ve una ruta según cuánto la restringió el país.
 const ESTILO_ESTADO = {
   abierta: { texto: 'abierta', opacity: 0.35, dash: undefined, color: null },
   restringida: { texto: 'restringida', opacity: 0.8, dash: '6 4', color: '#f59e0b' },
@@ -24,13 +24,7 @@ const ESTILO_ESTADO = {
 
 const fmt = (n: number) => n.toLocaleString('es-CO');
 
-/**
- * Mapa de Francia con Leaflet.
- * - Cada ciudad es un círculo: tamaño = población, color = nivelContagio.
- * - Las rutas se dibujan por tipo; naranja si están restringidas y rojo si casi cerradas.
- * - Al final de la partida se dibuja la cadena de contagio (de qué ciudad a cuál saltó).
- * - Clic en una ciudad: popup con población, sanos, infectados y muertos.
- */
+// Mapa con Leaflet: círculo por ciudad (tamaño = población, color = contagio) y rutas por tipo.
 @Component({
   selector: 'app-mapa',
   template: `<div #contenedor class="mapa"></div>`,
@@ -127,7 +121,7 @@ export class Mapa implements OnDestroy {
     }
   }
 
-  /** Cadena de contagio: una línea morada por cada salto, con el día en el tooltip. */
+  // Cadena de contagio: una línea morada por cada salto, con el día en el tooltip.
   private pintarContagios(contagios: Contagio[]) {
     this.capaContagios.clearLayers();
     const posicion = new Map(this.ciudades().map((c) => [c.ciudadId, L.latLng(c.latitud, c.longitud)]));
@@ -143,7 +137,7 @@ export class Mapa implements OnDestroy {
     }
   }
 
-  /** Verde = sana, amarillo → rojo = infectada, negro = más de la mitad murió. */
+  // Verde = sana, amarillo → rojo = infectada, negro = más de la mitad murió.
   private color(c: CiudadEstado) {
     if (c.infectados === 0 && c.muertos === 0) return '#22c55e';
     if (c.muertos > c.poblacion / 2) return '#18181b';
