@@ -1,7 +1,6 @@
 import { Component, computed, input, output, signal } from '@angular/core';
 import { ClaseMutacion, Mutacion } from '../../modelos/api';
 
-/** Panel de mutaciones: qué se puede comprar, qué está bloqueado y qué ya se adquirió. */
 @Component({
   selector: 'app-panel-mutaciones',
   template: `
@@ -22,17 +21,16 @@ import { ClaseMutacion, Mutacion } from '../../modelos/api';
           <li [class.adquirida]="m.adquirida" [class.bloqueada]="!m.adquirida && !m.disponible">
             <div class="info">
               <div class="nombre">
-                @if (m.requiereId) { <span class="rama" title="Requiere otra mutación">↳</span> }
                 {{ m.mutacionNombre }}
               </div>
               <div class="efecto">{{ m.efecto }}</div>
               @if (!m.adquirida && !m.disponible && m.requiereId) {
-                <div class="req">🔒 Requiere: {{ nombreDe(m.requiereId) }}</div>
+                <div class="req">Requiere: {{ nombreDe(m.requiereId) }}</div>
               }
             </div>
             <div class="accion">
               @if (m.adquirida) {
-                <span class="ok">✓ Día {{ m.diaAdquirida }}</span>
+                <span class="ok">Día {{ m.diaAdquirida }}</span>
               } @else {
                 <button
                   class="btn btn-chico"
@@ -69,7 +67,6 @@ import { ClaseMutacion, Mutacion } from '../../modelos/api';
     li.adquirida .nombre { color: var(--verde); }
     .info { flex: 1; min-width: 0; }
     .nombre { font-weight: 600; font-size: .88rem; }
-    .rama { color: var(--texto-2); margin-right: 2px; }
     .efecto { font-size: .78rem; color: var(--texto-2); }
     .req { font-size: .74rem; color: var(--naranja); margin-top: 2px; }
     .ok { font-size: .78rem; color: var(--verde); white-space: nowrap; }

@@ -1,5 +1,4 @@
 <div class="juego">
-  <!-- Barra superior -->
   <header class="barra">
     <div class="titulo">
       @if (partida(); as p) {
@@ -42,7 +41,14 @@
       >
         Contagios
       </button>
-      <button class="btn" (click)="pausar()" title="Pausa">Pausa</button>
+      <button
+        class="btn"
+        (click)="sonido.alternarSilencio()"
+        [title]="sonido.silencio() ? 'Activar sonido' : 'Silenciar'"
+      >
+        {{ sonido.silencio() ? 'Sonido: no' : 'Sonido: sí' }}
+      </button>
+      <button class="btn" (click)="pausar()">Pausa</button>
       <button
         class="btn"
         [class.activo]="automatico()"

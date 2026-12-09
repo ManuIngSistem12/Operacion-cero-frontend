@@ -1,16 +1,14 @@
-/**
- * Tipos del JSON que devuelve el backend (ver docs/API.md en el repo del backend).
- */
+// Tipos del JSON del backend (ver docs/API.md del backend)
 
 export type TipoAgente = 'virus' | 'bacteria' | 'hongo' | 'parasito';
 export type ClaseMutacion = 'infeccion' | 'resistencia' | 'letalidad';
 export type Resultado = 'en_curso' | 'victoria' | 'derrota';
 export type TipoRuta = 'AUTOROUTE' | 'TGV' | 'VUELO' | 'MARITIMO';
 
-/** Nombres de los niveles de alerta (el backend manda 0, 1, 2 o 3). */
+// Nombres de los niveles de alerta (el backend manda 0, 1, 2 o 3).
 export const NIVELES_ALERTA = ['normal', 'vigilancia', 'alerta', 'emergencia'];
 
-/** GET /agentes */
+// GET /agentes
 export interface Agente {
   agenteId: number;
   tipo: TipoAgente;
@@ -22,7 +20,7 @@ export interface Agente {
   tratamiento: string;
 }
 
-/** GET /ciudades */
+// GET /ciudades
 export interface Ciudad {
   ciudadId: number;
   ciudadNombre: string;
@@ -33,7 +31,7 @@ export interface Ciudad {
   region: string;
 }
 
-/** POST /partidas (body) */
+// POST /partidas (body)
 export interface CrearPartida {
   nombre: string;
   tipo: TipoAgente;
@@ -41,7 +39,7 @@ export interface CrearPartida {
   jugadorNombre: string;
 }
 
-/** GET /partidas/{id} */
+// GET /partidas/{id}
 export interface Partida {
   partidaId: number;
   nombre: string;
@@ -62,7 +60,7 @@ export interface Partida {
   ciudadesCerradas: number;
 }
 
-/** GET /partidas (historial) */
+// GET /partidas (historial)
 export interface PartidaResumen {
   partidaId: number;
   nombre: string;
@@ -78,7 +76,7 @@ export interface PartidaResumen {
   finalizadaEn: string | null;
 }
 
-/** Una ciudad de GET /partidas/{id}/mapa */
+// Una ciudad de GET /partidas/{id}/mapa
 export interface CiudadEstado {
   ciudadId: number;
   ciudadNombre: string;
@@ -93,17 +91,17 @@ export interface CiudadEstado {
   cerrada: boolean;
 }
 
-/** GET /partidas/{id}/rutas */
+// GET /partidas/{id}/rutas
 export interface Ruta {
   origenId: number;
   destinoId: number;
   tipoRuta: TipoRuta;
   estado: 'abierta' | 'restringida' | 'casi_cerrada';
-  /** % de viajeros que sigue pasando: 100, 30 o 10 */
+  // % de viajeros que sigue pasando: 100, 30 o 10
   flujo: number;
 }
 
-/** POST /partidas/{id}/dia (lo que pasó en el turno) */
+// POST /partidas/{id}/dia (lo que pasó en el turno)
 export interface ResultadoDia {
   dia: number;
   nuevosInfectados: number;
@@ -112,10 +110,11 @@ export interface ResultadoDia {
   puntosGanados: number;
   puntos: number;
   ciudadesNuevas: string[];
+  eventos: Evento[];
   resultado: Resultado;
 }
 
-/** Un salto de GET /partidas/{id}/contagios (cadena de contagio en Neo4j) */
+// Un salto de GET /partidas/{id}/contagios (cadena de contagio en Neo4j)
 export interface Contagio {
   dia: number;
   origenId: number;
@@ -125,7 +124,7 @@ export interface Contagio {
   tipoRuta: TipoRuta;
 }
 
-/** Un día de GET /partidas/{id}/historial (para la gráfica) */
+// Un día de GET /partidas/{id}/historial (para la gráfica)
 export interface HistorialDia {
   dia: number;
   sanos: number;
@@ -135,7 +134,7 @@ export interface HistorialDia {
   progresoCura: number;
 }
 
-/** Una mutación de GET /partidas/{id}/mutaciones */
+// Una mutación de GET /partidas/{id}/mutaciones
 export interface Mutacion {
   mutacionId: number;
   mutacionNombre: string;
@@ -149,7 +148,7 @@ export interface Mutacion {
   comprable: boolean;
 }
 
-/** Un evento de GET /partidas/{id}/eventos */
+// Un evento de GET /partidas/{id}/eventos
 export interface Evento {
   eventoId: number;
   dia: number;
@@ -157,7 +156,7 @@ export interface Evento {
   descripcion: string;
 }
 
-/** Un paso de GET /partidas/{id}/evolucion */
+// Un paso de GET /partidas/{id}/evolucion
 export interface PasoEvolucion {
   orden: number;
   dia: number;

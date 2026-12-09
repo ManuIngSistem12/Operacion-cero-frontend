@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { HistorialDia, Partida, PasoEvolucion } from '../../modelos/api';
 import { PartidaService } from '../../servicios/partida.service';
 
-/** Modal de victoria o derrota, con el camino evolutivo de la enfermedad (sale de Neo4j). */
+// Fin de partida: resumen, gráfica por día y mutaciones en orden (evolución desde Neo4j)
 @Component({
   selector: 'app-modal-fin',
   imports: [RouterLink, DecimalPipe],
@@ -35,8 +35,8 @@ import { PartidaService } from '../../servicios/partida.service';
             <polyline [attr.points]="lineaCura()" stroke="#38bdf8" stroke-dasharray="3 3" />
           </svg>
           <div class="leyenda">
-            <span style="color:#22c55e">● Sanos</span><span style="color:#ef4444">● Infectados</span>
-            <span style="color:#a1a1aa">● Muertos</span><span style="color:#38bdf8">- - Cura</span>
+            <span class="l-sanos">Sanos</span><span class="l-infectados">Infectados</span>
+            <span class="l-muertos">Muertos</span><span class="l-cura">Cura</span>
           </div>
         }
 
@@ -74,6 +74,11 @@ import { PartidaService } from '../../servicios/partida.service';
     .grafica { width: 100%; height: 110px; background: #000; border: 1px solid var(--borde); border-radius: 4px; margin-bottom: 4px; }
     .grafica polyline { fill: none; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
     .leyenda { display: flex; gap: 12px; font-size: .75rem; margin-bottom: 16px; }
+    .leyenda span::before { content: ''; display: inline-block; width: 10px; height: 2px; margin-right: 5px; vertical-align: 3px; }
+    .l-sanos { color: #22c55e; } .l-sanos::before { background: #22c55e; }
+    .l-infectados { color: #ef4444; } .l-infectados::before { background: #ef4444; }
+    .l-muertos { color: #a1a1aa; } .l-muertos::before { background: #a1a1aa; }
+    .l-cura { color: #38bdf8; } .l-cura::before { background: #38bdf8; }
     .acciones { display: flex; flex-direction: column; gap: 10px; max-width: 340px; margin: 0 auto; }
     .acciones .btn { width: 100%; padding: 13px 18px; }
   `,
@@ -91,7 +96,7 @@ export class ModalFin implements OnInit {
     this.partidaService.historialDias(id).subscribe((d) => this.dias.set(d));
   }
 
-  /** Puntos "x,y" de una serie, escalada a 300×100 (y = % de la población). */
+  // puntos "x,y" de la línea en un lienzo de 300x100 (y = % de la población)
   linea(campo: 'sanos' | 'infectados' | 'muertos') {
     return this.puntos((d) => d[campo] / this.partida().poblacionTotal);
   }

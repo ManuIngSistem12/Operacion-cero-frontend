@@ -18,7 +18,6 @@ const NOMBRE: Record<Categoria, string> = {
   azar: 'Imprevisto',
 };
 
-/** Noticias del país: decisiones del gobierno y sucesos de la partida (más reciente primero). */
 @Component({
   selector: 'app-noticias',
   template: `
@@ -31,7 +30,7 @@ const NOMBRE: Record<Categoria, string> = {
             <p>{{ e.descripcion }}</p>
           </li>
         } @empty {
-          <li class="vacio">Sin noticias por ahora… el país no sospecha nada.</li>
+          <li class="vacio">Sin noticias. El país todavía no sospecha nada.</li>
         }
       </ul>
     </section>

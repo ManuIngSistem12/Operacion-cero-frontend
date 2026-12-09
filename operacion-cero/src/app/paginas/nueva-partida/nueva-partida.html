@@ -14,7 +14,7 @@
           [class.activo]="tipoAgente() === a.tipo"
           (click)="tipoAgente.set(a.tipo)"
         >
-          <span class="icono">{{ descripcion[a.tipo].icono }}</span>
+          <span class="marca marca-{{ a.tipo }}"></span>
           <span class="nombre">{{ descripcion[a.tipo].nombre }}</span>
         </button>
       }

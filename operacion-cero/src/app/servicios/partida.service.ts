@@ -7,7 +7,7 @@ import {
   Partida, PartidaResumen, PasoEvolucion, ResultadoDia, Ruta,
 } from '../modelos/api';
 
-/** Todas las llamadas HTTP al backend. */
+// Todas las llamadas HTTP al backend.
 @Injectable({ providedIn: 'root' })
 export class PartidaService {
   private http = inject(HttpClient);

@@ -10,7 +10,11 @@ h2 { font-size: 0.95rem; color: var(--texto-2); font-weight: 600; margin: 22px 0
 }
 .agente:hover { border-color: #4a5b70; }
 .agente.activo { border-color: var(--rojo); background: rgba(239, 68, 68, 0.08); }
-.icono { font-size: 2rem; }
+.marca { display: block; width: 28px; height: 4px; border-radius: 2px; margin: 0 auto 8px; }
+.marca-virus { background: var(--rojo); }
+.marca-bacteria { background: var(--amarillo); }
+.marca-hongo { background: var(--verde); }
+.marca-parasito { background: var(--naranja); }
 .nombre { text-transform: capitalize; font-weight: 600; }
 
 .detalle { margin-top: 14px; padding: 14px 16px; border-radius: 4px; background: transparent; border: 1px solid var(--borde); }
