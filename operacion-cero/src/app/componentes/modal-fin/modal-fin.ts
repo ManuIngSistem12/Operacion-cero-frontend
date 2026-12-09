@@ -11,7 +11,7 @@ import { PartidaService } from '../../servicios/partida.service';
   template: `
     <div class="fondo-modal">
       <div class="panel modal" [class.victoria]="partida().resultado === 'victoria'">
-        <div class="icono">{{ partida().resultado === 'victoria' ? '☠️' : '💉' }}</div>
+        <img class="virus" src="virus.svg" alt="" />
         <h2>{{ partida().resultado === 'victoria' ? '¡Victoria!' : 'Derrota' }}</h2>
         <p>
           @if (partida().resultado === 'victoria') {
@@ -50,19 +50,20 @@ import { PartidaService } from '../../servicios/partida.service';
         </ol>
 
         <div class="acciones">
-          <button class="btn" (click)="cerrar.emit()">Ver el mapa</button>
-          <a class="btn" routerLink="/">Menú principal</a>
           <a class="btn btn-primario" routerLink="/nueva-partida">Jugar otra vez</a>
+          <button class="btn" (click)="cerrar.emit()">Ver el mapa</button>
+          <a class="btn btn-volver" routerLink="/">← Menú principal</a>
         </div>
       </div>
     </div>
   `,
   styles: `
-    .fondo-modal { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: flex; align-items: center; justify-content: center; z-index: 3000; padding: 16px; }
+    .fondo-modal { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: flex; align-items: center; justify-content: center; z-index: 3000; padding: 16px; }
     .modal { width: min(480px, 100%); max-height: 90vh; overflow-y: auto; padding: 28px; text-align: center; border-color: var(--azul); }
-    .modal.victoria { border-color: var(--rojo); box-shadow: 0 0 60px rgba(239,68,68,.25); }
-    .icono { font-size: 3rem; }
-    h2 { font-size: 1.8rem; margin: 6px 0; }
+    .modal.victoria { border-color: var(--rojo); }
+    .virus { width: 110px; height: 110px; filter: grayscale(1) brightness(.6); }
+    .victoria .virus { filter: none; }
+    h2 { font-size: 1.8rem; margin: 6px 0; text-transform: uppercase; letter-spacing: 0.02em; }
     h3 { font-size: .9rem; color: var(--texto-2); text-align: left; margin-bottom: 6px; }
     p { color: var(--texto-2); }
     .resumen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0; }
@@ -70,10 +71,11 @@ import { PartidaService } from '../../servicios/partida.service';
     .resumen strong { font-size: 1.05rem; }
     .evolucion { text-align: left; margin: 0 0 18px; padding-left: 22px; font-size: .88rem; line-height: 1.9; }
     .evolucion small, .vacio { color: var(--texto-2); }
-    .grafica { width: 100%; height: 110px; background: rgba(255,255,255,.03); border-radius: 8px; margin-bottom: 4px; }
+    .grafica { width: 100%; height: 110px; background: #000; border: 1px solid var(--borde); border-radius: 4px; margin-bottom: 4px; }
     .grafica polyline { fill: none; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
     .leyenda { display: flex; gap: 12px; font-size: .75rem; margin-bottom: 16px; }
-    .acciones { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .acciones { display: flex; flex-direction: column; gap: 10px; max-width: 340px; margin: 0 auto; }
+    .acciones .btn { width: 100%; padding: 13px 18px; }
   `,
 })
 export class ModalFin implements OnInit {

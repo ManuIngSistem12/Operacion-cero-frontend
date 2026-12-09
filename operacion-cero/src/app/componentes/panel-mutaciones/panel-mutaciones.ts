@@ -58,12 +58,13 @@ import { ClaseMutacion, Mutacion } from '../../modelos/api';
     h3 { font-size: 1rem; }
     .puntos { color: var(--amarillo); font-weight: 700; }
     .tabs { display: flex; gap: 4px; padding: 0 10px 8px; border-bottom: 1px solid var(--borde); }
-    .tabs button { flex: 1; font: inherit; font-size: .8rem; padding: 6px 4px; border-radius: 8px; border: 1px solid transparent; background: none; color: var(--texto-2); cursor: pointer; }
-    .tabs button.activa { background: var(--panel-2); border-color: var(--borde); color: var(--texto); }
+    .tabs button { flex: 1; font: inherit; font-size: .8rem; font-weight: 500; padding: 6px 4px; border-radius: 4px; border: 1px solid transparent; background: none; color: var(--texto-2); cursor: pointer; transition: border-color .15s, color .15s; }
+    .tabs button:hover { color: var(--texto); }
+    .tabs button.activa { border-color: var(--borde); color: var(--texto); }
     .tabs small { opacity: .7; }
     ul { list-style: none; margin: 0; padding: 6px; overflow-y: auto; flex: 1; min-height: 0; }
-    li { display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 8px; }
-    li:hover { background: var(--panel-2); }
+    li { display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 4px; }
+    li:hover { background: var(--panel); }
     li.bloqueada { opacity: .5; }
     li.adquirida .nombre { color: var(--verde); }
     .info { flex: 1; min-width: 0; }

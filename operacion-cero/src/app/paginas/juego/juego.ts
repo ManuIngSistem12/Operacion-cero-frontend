@@ -13,8 +13,6 @@ import { ModalFin } from '../../componentes/modal-fin/modal-fin';
 import { Noticias } from '../../componentes/noticias/noticias';
 import { PanelMutaciones } from '../../componentes/panel-mutaciones/panel-mutaciones';
 
-const ICONO_AGENTE = { virus: '🦠', bacteria: '🧫', hongo: '🍄', parasito: '🦟' } as const;
-
 /**
  * Pantalla de juego. Pide al backend el estado de la partida y se lo pasa a los
  * componentes. Después de cada día o compra vuelve a pedir todo, así la interfaz
@@ -49,7 +47,6 @@ export class Juego implements OnDestroy {
   mensaje = signal('');
   error = signal('');
 
-  iconoAgente = ICONO_AGENTE;
   niveles = NIVELES_ALERTA;
   private temporizador?: ReturnType<typeof setInterval>;
 
@@ -112,7 +109,7 @@ export class Juego implements OnDestroy {
   comprar(m: Mutacion) {
     this.api.comprarMutacion(Number(this.id()), m.mutacionId).subscribe({
       next: () => {
-        this.avisar(`🧬 Mutación adquirida: ${m.mutacionNombre}`);
+        this.avisar(`Mutación adquirida: ${m.mutacionNombre}`);
         this.cargarTodo();
       },
       error: (e) => this.avisar(e?.error?.mensaje ?? 'No se pudo comprar la mutación.'),
