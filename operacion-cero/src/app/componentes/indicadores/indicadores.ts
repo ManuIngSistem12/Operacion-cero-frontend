@@ -30,7 +30,7 @@ import { Partida } from '../../modelos/api';
   `,
   styles: `
     .indicadores { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) 1.4fr; gap: 10px; }
-    .dato, .cura { background: var(--panel); border: 1px solid var(--borde); border-radius: 10px; padding: 8px 12px; min-width: 0; }
+    .dato, .cura { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--radio); padding: 8px 12px; min-width: 0; }
     span { display: block; font-size: .72rem; color: var(--texto-2); text-transform: uppercase; letter-spacing: .05em; }
     strong { font-size: 1.1rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
     small { display: block; font-size: .72rem; color: var(--texto-2); }
@@ -42,9 +42,9 @@ import { Partida } from '../../modelos/api';
     .b-recuperados { background: var(--azul); }
     .cura .fila { display: flex; justify-content: space-between; align-items: baseline; }
     .cura strong { color: var(--azul); }
-    .barra { height: 8px; border-radius: 99px; background: var(--panel-2); overflow: hidden; margin-top: 8px; }
-    .relleno { height: 100%; background: linear-gradient(90deg, #0ea5e9, #38bdf8); transition: width .5s ease; }
-    .barra-poblacion { display: flex; height: 5px; border-radius: 99px; overflow: hidden; margin-top: 8px; background: var(--panel-2); }
+    .barra { height: 6px; border-radius: 2px; background: #1a1a1a; overflow: hidden; margin-top: 8px; }
+    .relleno { height: 100%; background: var(--azul); transition: width .5s ease; }
+    .barra-poblacion { display: flex; height: 4px; border-radius: 2px; overflow: hidden; margin-top: 8px; background: #1a1a1a; }
     .barra-poblacion div { transition: flex .5s ease; }
     .b-sanos { background: var(--verde); }
     .b-infectados { background: var(--rojo); }

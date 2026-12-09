@@ -43,6 +43,8 @@ export class Mapa implements OnDestroy {
   private capaRutas = L.layerGroup();
   private capaContagios = L.layerGroup();
   private marcadores = new Map<number, L.CircleMarker>();
+  /** Avisa a Leaflet cuando cambia el tamaño del contenedor (p. ej. al abrir o cerrar el panel lateral). */
+  private observadorTamano?: ResizeObserver;
 
   constructor() {
     afterNextRender(() => this.crearMapa());
@@ -74,6 +76,11 @@ export class Mapa implements OnDestroy {
     this.agregarLeyenda();
     this.pintar(this.ciudades(), this.rutas());
     this.pintarContagios(this.contagios());
+
+    // Leaflet calcula su tamaño solo al crearse: si el contenedor crece o se achica después,
+    // hay que pedirle que se recalcule, o quedan zonas grises sin mapa.
+    this.observadorTamano = new ResizeObserver(() => this.mapa?.invalidateSize());
+    this.observadorTamano.observe(this.contenedor().nativeElement);
   }
 
   private pintar(ciudades: CiudadEstado[], rutas: Ruta[]) {
@@ -181,6 +188,7 @@ export class Mapa implements OnDestroy {
   }
 
   ngOnDestroy() {
+    this.observadorTamano?.disconnect();
     this.mapa?.remove();
   }
 }

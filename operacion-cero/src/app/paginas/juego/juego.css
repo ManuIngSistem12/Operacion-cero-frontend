@@ -1,60 +1,73 @@
+/* Mismo lenguaje visual del menú principal: fondo negro, tarjetas planas, esquinas de 4-6px, sin brillos. */
 .juego {
   height: 100vh;
   display: flex;
   flex-direction: column;
   gap: 10px;
   padding: 10px 14px 14px;
+  background: #000;
 }
 
 .barra { display: flex; align-items: center; gap: 18px; }
 .titulo { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
-.marca { width: 6px; align-self: stretch; border-radius: 2px; }
-.marca-virus { background: var(--rojo); }
-.marca-bacteria { background: var(--amarillo); }
-.marca-hongo { background: var(--verde); }
-.marca-parasito { background: var(--naranja); }
-.titulo h1 { font-size: 1.25rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.titulo .logo { width: 38px; height: 38px; flex-shrink: 0; }
+.titulo h1 {
+  font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.02em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 .titulo small { color: var(--texto-2); text-transform: capitalize; }
 
 .dia { text-align: center; }
 .dia span { display: block; font-size: .7rem; color: var(--texto-2); text-transform: uppercase; }
 .dia strong { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
 
-.alerta { padding: 6px 12px; border-radius: 4px; font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; border: 1px solid; }
-.alerta-normal { color: var(--verde); border-color: rgba(34,197,94,.4); background: rgba(34,197,94,.08); }
-.alerta-vigilancia { color: var(--amarillo); border-color: rgba(250,204,21,.4); background: rgba(250,204,21,.08); }
-.alerta-alerta { color: var(--naranja); border-color: rgba(251,146,60,.5); background: rgba(251,146,60,.1); }
-.alerta-emergencia { color: #fff; border-color: var(--rojo); background: var(--rojo-osc); }
+.alerta { padding: 6px 12px; border-radius: 4px; font-weight: 600; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; border: 1px solid; }
+.alerta-normal { color: var(--verde); border-color: rgba(34,197,94,.4); }
+.alerta-vigilancia { color: var(--amarillo); border-color: rgba(250,204,21,.4); }
+.alerta-alerta { color: var(--naranja); border-color: rgba(251,146,60,.5); }
+.alerta-emergencia { color: #fff; border-color: var(--rojo); background: var(--rojo); }
 
 .controles { display: flex; gap: 8px; }
 .controles .activo { border-color: var(--amarillo); color: var(--amarillo); }
+/* Cuántas mutaciones se pueden comprar: avisa aunque el panel esté cerrado */
+.contador {
+  min-width: 20px; padding: 1px 6px; border-radius: 4px;
+  background: var(--rojo); color: #fff; font-size: .75rem; font-weight: 600; text-align: center;
+}
 
-.cuerpo { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 380px; gap: 10px; }
+/* Por defecto el mapa ocupa todo el ancho; con el panel abierto se reparte con la columna lateral */
+.cuerpo { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr; gap: 10px; }
+.cuerpo.con-panel { grid-template-columns: 1fr 380px; }
 .zona-mapa { min-height: 0; overflow: hidden; padding: 0; }
 .lateral { display: grid; grid-template-rows: 1.25fr 1fr; gap: 10px; min-height: 0; }
+.lateral[hidden] { display: none; }  /* sin esto, display: grid le gana al atributo hidden */
 
-.aviso-error { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 4px; background: rgba(239,68,68,.12); border: 1px solid var(--rojo-osc); color: #fecaca; }
+.aviso-error { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 4px; background: var(--tarjeta); border: 1px solid var(--rojo-osc); color: #fecaca; }
 
 .toast {
   position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 2500;
-  background: var(--panel-2); border: 1px solid var(--borde); padding: 10px 16px; border-radius: 4px;
+  background: var(--tarjeta); border: 1px solid var(--borde); padding: 10px 16px; border-radius: 4px;
 }
 
-.fondo-modal { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: flex; align-items: center; justify-content: center; z-index: 3000; }
-.modal-pausa { width: min(360px, 92vw); padding: 26px; text-align: center; }
-.modal-pausa p { color: var(--texto-2); }
-.opciones { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+/* Pausa: se ve igual que el menú principal */
+.fondo-modal { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: flex; align-items: center; justify-content: center; z-index: 3000; }
+.modal-pausa { width: min(340px, 92vw); padding: 28px 24px; text-align: center; }
+.modal-pausa .virus { width: 110px; height: 110px; }
+.modal-pausa h2 { font-size: 1.6rem; text-transform: uppercase; letter-spacing: 0.02em; }
+.modal-pausa p { color: var(--texto-2); font-size: .9rem; margin: 8px 0 22px; }
+.opciones { display: flex; flex-direction: column; gap: 10px; }
+.opciones .btn { width: 100%; padding: 13px 18px; }
 
 @media (max-width: 960px) {
   .juego { height: auto; }
   .barra { flex-wrap: wrap; }
-  .cuerpo { grid-template-columns: 1fr; }
+  .cuerpo, .cuerpo.con-panel { grid-template-columns: 1fr; }
   .zona-mapa { height: 60vh; }
   .lateral { grid-template-rows: auto auto; }
   .lateral > * { max-height: 420px; }
 }
 
-.resumen-dia { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: .85rem; padding: 6px 12px; background: var(--panel); border: 1px solid var(--borde); border-radius: var(--radio); }
+.resumen-dia { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: .85rem; padding: 6px 12px; background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--radio); }
 .resumen-dia .r { color: var(--rojo); }
 .resumen-dia .m { color: var(--texto-2); }
 .resumen-dia .p { color: var(--amarillo); }

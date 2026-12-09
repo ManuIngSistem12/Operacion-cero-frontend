@@ -2,7 +2,7 @@
   <header class="barra">
     <div class="titulo">
       @if (partida(); as p) {
-        <span class="marca marca-{{ p.tipo }}"></span>
+        <img class="logo" src="virus.svg" alt="" />
         <div>
           <h1>{{ p.nombre }}</h1>
           <small>{{ p.tipo }} · {{ p.jugadorNombre }}</small>
@@ -20,6 +20,19 @@
     }
 
     <div class="controles">
+      <button
+        class="btn"
+        [class.activo]="panelAbierto()"
+        (click)="alternarPanel()"
+        [attr.aria-expanded]="panelAbierto()"
+        aria-controls="panel-lateral"
+        title="Muestra u oculta el panel de mutaciones y noticias"
+      >
+        Mutaciones y noticias
+        @if (comprables() > 0 && !terminada) {
+          <span class="contador" [attr.aria-label]="comprables() + ' mutaciones que puedes comprar'">{{ comprables() }}</span>
+        }
+      </button>
       <button
         class="btn"
         [class.activo]="verContagios()"
@@ -58,7 +71,7 @@
   @if (error()) {
     <div class="aviso-error">
       {{ error() }} <button class="btn btn-chico" (click)="cargarTodo()">Reintentar</button>
-      <a class="btn btn-chico" routerLink="/">Menú</a>
+      <a class="btn btn-chico btn-volver" routerLink="/">← Menú</a>
     </div>
   }
 
@@ -76,11 +89,13 @@
     </div>
   }
 
-  <div class="cuerpo">
+  <!-- Cuerpo: mapa a todo el ancho; el panel lateral se despliega con el botón "Mutaciones y noticias" -->
+  <div class="cuerpo" [class.con-panel]="panelAbierto()">
     <div class="zona-mapa panel">
       <app-mapa [ciudades]="ciudades()" [rutas]="rutas()" [contagios]="contagios()" />
     </div>
-    <aside class="lateral">
+    <!-- [hidden] en vez de @if: el panel conserva su estado (pestaña elegida, scroll) al cerrarse -->
+    <aside id="panel-lateral" class="lateral" [hidden]="!panelAbierto()">
       <app-panel-mutaciones
         [mutaciones]="mutaciones()"
         [puntos]="partida()?.puntos ?? 0"
@@ -98,13 +113,14 @@
   @if (pausado()) {
     <div class="fondo-modal">
       <div class="panel modal-pausa">
+        <img class="virus" src="virus.svg" alt="" />
         <h2>Pausa</h2>
         <p>La enfermedad espera tus órdenes.</p>
         <div class="opciones">
           <button class="btn btn-primario" (click)="pausado.set(false)">Continuar</button>
           <a class="btn" routerLink="/historia">La historia</a>
           <a class="btn" routerLink="/historial">Historial de partidas</a>
-          <a class="btn" routerLink="/">Menú principal</a>
+          <a class="btn btn-volver" routerLink="/">← Menú principal</a>
         </div>
       </div>
     </div>
