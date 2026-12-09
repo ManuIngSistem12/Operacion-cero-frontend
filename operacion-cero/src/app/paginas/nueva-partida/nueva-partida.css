@@ -1,19 +1,19 @@
-.caja { width: min(760px, 100%); padding: 28px; }
+.caja { width: min(760px, 100%); padding: 28px; background: #0a0a0a; border-radius: 6px; }
 .cabecera { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
 h2 { font-size: 0.95rem; color: var(--texto-2); font-weight: 600; margin: 22px 0 10px; }
 
 .agentes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .agente {
   display: flex; flex-direction: column; align-items: center; gap: 6px;
-  padding: 16px 8px; border-radius: 12px; cursor: pointer;
-  background: var(--panel-2); border: 2px solid var(--borde); color: var(--texto); font: inherit;
+  padding: 16px 8px; border-radius: 4px; cursor: pointer;
+  background: transparent; border: 1px solid var(--borde); color: var(--texto); font: inherit;
 }
-.agente:hover { border-color: #3b4b5e; }
-.agente.activo { border-color: var(--rojo); background: rgba(239, 68, 68, 0.1); }
+.agente:hover { border-color: #4a5b70; }
+.agente.activo { border-color: var(--rojo); background: rgba(239, 68, 68, 0.08); }
 .icono { font-size: 2rem; }
 .nombre { text-transform: capitalize; font-weight: 600; }
 
-.detalle { margin-top: 14px; padding: 14px 16px; border-radius: 10px; background: var(--panel-2); }
+.detalle { margin-top: 14px; padding: 14px 16px; border-radius: 4px; background: transparent; border: 1px solid var(--borde); }
 .detalle p { margin: 0 0 10px; color: #c9d4de; line-height: 1.5; }
 .detalle .meta { margin: 10px 0 0; font-size: 0.85rem; color: var(--texto-2); }
 .barras { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
