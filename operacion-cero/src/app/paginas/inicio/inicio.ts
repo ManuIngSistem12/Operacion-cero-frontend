@@ -6,17 +6,13 @@ import { RouterLink } from '@angular/router';
   selector: 'app-inicio',
   imports: [RouterLink],
   template: `
-    <main class="pantalla-centrada">
-      <div class="menu">
-        <div class="logo" aria-hidden="true">☣</div>
+    <main class="inicio">
+      <div class="contenido">
+        <img class="virus" src="virus.svg" alt="" />
         <h1>Operación Cero</h1>
-        <p class="sub">Francia</p>
-        <p class="intro">
-          Una enfermedad escapó del laboratorio de Simón en Lyon. Hazla evolucionar
-          y acaba con Francia antes de que el país encuentre la cura.
-        </p>
+        <p class="lema">El brote empieza en Lyon. El resto depende de ti.</p>
         <nav>
-          <a class="btn btn-primario btn-grande" routerLink="/nueva-partida">Nueva partida</a>
+          <a class="btn btn-primario" routerLink="/nueva-partida">Nueva partida</a>
           <a class="btn" routerLink="/historia">La historia</a>
           <a class="btn" routerLink="/historial">Historial de partidas</a>
         </nav>
@@ -24,12 +20,48 @@ import { RouterLink } from '@angular/router';
     </main>
   `,
   styles: `
-    .menu { text-align: center; max-width: 460px; }
-    .logo { font-size: 4.5rem; color: var(--rojo); line-height: 1; text-shadow: 0 0 40px rgba(239,68,68,.55); }
-    h1 { font-size: 3rem; margin-top: 8px; }
-    .sub { color: var(--rojo); text-transform: uppercase; letter-spacing: .2em; font-size: .8rem; margin: 6px 0 18px; }
-    .intro { color: var(--texto-2); line-height: 1.55; margin: 0 0 28px; }
-    nav { display: flex; flex-direction: column; gap: 10px; }
+    .inicio {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px;
+      background: #000;
+    }
+    .contenido {
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .virus {
+      width: 210px;
+      height: 210px;
+      margin-bottom: 4px;
+    }
+    h1 {
+      font-size: 2.5rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .lema {
+      color: var(--texto-2);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin: 10px 0 28px;
+    }
+    nav {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    nav .btn {
+      width: 100%;
+      padding: 13px 18px;
+    }
   `,
 })
 export class Inicio {}
